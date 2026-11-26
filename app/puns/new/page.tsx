@@ -17,7 +17,7 @@ export default function NewPunPage () {
     const fetchCategories = async () => {
       setIsLoading(true)
       try {
-        const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/categories`)
+        const response = await fetch(`/api/puns/categories`)
         const data = await response.json()
         // console.log(data)
 
@@ -36,7 +36,7 @@ export default function NewPunPage () {
   const addPun = async (content: string, category: string) => {
     setError('')
     try {
-      const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns`, {
+      const response = await fetch(`/api/puns`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({content, category})

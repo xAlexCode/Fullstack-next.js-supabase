@@ -17,7 +17,7 @@ const PunDetailPage = () => {
     const fetchPun = async () => {
       setIsLoading(true)
       try {
-        const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/${id}`)
+        const response = await fetch(`/api/puns/${id}`)
         const data = await response.json()
         // console.log(data)
         if (!response.ok) {
@@ -44,7 +44,7 @@ const PunDetailPage = () => {
 
     setError('')
     try {
-      const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/${pun.id}`, {
+      const response = await fetch(`/api/puns/${pun.id}`, {
         method: 'DELETE',
       })
       const data = await response.json()

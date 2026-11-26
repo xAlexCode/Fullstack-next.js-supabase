@@ -15,7 +15,7 @@ const PunsPage = () => {
     const fetchCategories = async () => {
       setIsLoading(true)
       try {
-        const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/categories`)
+        const response = await fetch(`/api/puns/categories`)
         const data = await response.json()
         // console.log(data)
 

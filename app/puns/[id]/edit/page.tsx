@@ -20,7 +20,7 @@ const EditPunPage = () => {
     const fetchCategories = async () => {
       setIsLoading(true)
       try {
-        const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/categories`)
+        const response = await fetch(`/api/puns/categories`)
         const data = await response.json()
         // console.log(data)
 
@@ -36,7 +36,7 @@ const EditPunPage = () => {
     const fetchPun = async () => {
       setIsLoading(true)
       try {
-        const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/${id}`)
+        const response = await fetch(`/api/puns/${id}`)
         const data = await response.json()
         // console.log(data)
         if (!response.ok) {
@@ -59,7 +59,7 @@ const EditPunPage = () => {
   const editPun = async (content: string, category: string) => {
     setError('')
     try {
-      const response = await fetch(`https://pun-api-with-auth.vercel.app/api/puns/${id}`, {
+      const response = await fetch(`/api/puns/${id}`, {
         method: 'PATCH',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({content, category})
